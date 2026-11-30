@@ -79,17 +79,10 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/mangas/{id}', [MangaController::class, 'destroy'])->name('mangas.destroy');
     Route::post('/mangas/{mal_id}/stu', [MangaController::class, 'toggleStu'])->name('mangas.stu');
     
-    Route::get('/secret-badge-init', function () {
-    try {
-        Artisan::call('db:seed', ['--class' => 'BadgeSeeder', '--force' => true]);
-        Artisan::call('badges:reset-all');
-        Artisan::call('app:recalculate-xp');
-        
-        return "Opération réussie ! Les badges sont dans la base Aiven. Tu peux fermer cette page.";
-    } catch (\Exception $e) {
-        return "Alerte rouge : " . $e->getMessage();
-    }
-});   
+    Route::get('/super-secret-migrate-otaku-777', function () {
+    Artisan::call('migrate', ['--force' => true]);
+    return '<pre>' . Artisan::output() . '</pre>';
+});
     
     Route::get('/mangas/{id}', [MangaController::class, 'show'])->name('mangas.show');
 
